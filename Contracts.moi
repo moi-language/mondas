@@ -1,0 +1,53 @@
+package mondas
+import mondas.Mondas
+
+func main(): int {
+    let md = Mondas()
+    let df = md.csv("city,n\nA,10\nB,2\nA,4\nB,-5\nC,\n")
+    if df.rows() != 5 || df.columns() != 2 || df.error != "" { return 1 }
+    let s = df.column("n")
+    if s.sum() != 11 || s.size() != 5 || s.count() != 4 || s.numeric() == false { return 2 }
+    let totals = df.groupSum("city","n")
+    if totals.toCsv() != "city,n\nA,14\nB,-3\nC,0\n" { return 3 }
+    let sorted = df.sortByInt("n",true)
+    if sorted.toCsv() != "city,n\nB,-5\nB,2\nA,4\nA,10\nC,\n" { return 4 }
+    let filtered = df.filterEq("city","A")
+    let projected = filtered.select(["n","city"])
+    if projected.toCsv() != "n,city\n10,A\n4,A\n" { return 5 }
+    let clean = df.dropNA()
+    if clean.rows() != 4 || df.rows() != 5 { return 6 }
+    let sample = df.head(1)
+    if sample.at(0,"n") != "10" || sample.rows() != 1 { return 7 }
+    let bad = md.csv("a,b\n1")
+    if bad.error == "" { return 8 }
+    let dup = md.csv("a,a\n")
+    if dup.error == "" { return 9 }
+    let wrong = df.sortByInt("city",true)
+    if wrong.error == "" { return 10 }
+    let missing = df.select(["unknown"])
+    if missing.error == "" { return 11 }
+    let quoted = md.csv("id,msg\r\n1,\"a,b\"\r\n2,\"c\"\"d\ne\"")
+    if quoted.toCsv() != "id,msg\n1,\"a,b\"\n2,\"c\"\"d\ne\"\n" { return 12 }
+    let broken = md.csv("id\n\"oops")
+    if broken.error == "" { return 13 }
+    let ties = md.csv("id,n\na,1\nb,1\nc,2")
+    let desc = ties.sortByInt("n",false)
+    if desc.toCsv() != "id,n\nc,2\na,1\nb,1\n" { return 14 }
+    if s.min() != 0 - 5 || s.max() != 10 || s.meanInt() != 2 { return 15 }
+    let filled = s.fillNA("9")
+    if filled.sum() != 20 || s.count() != 4 { return 16 }
+    let records = md.json("[{\"name\":\"Jos\\u00e9\",\"n\":null},{\"n\":4,\"ok\":true}]")
+    if records.toCsv() != "name,n,ok\nJosé,,\n,4,true\n" { return 17 }
+    let invalid = md.json("[{\"x\":1,}]")
+    if invalid.error == "" { return 18 }
+    let tabs = md.tsv("a\tb\n1\t2")
+    if tabs.at(0,"b") != "2" { return 19 }
+    let book = md.readXlsx("sample.xlsx")
+    if book.error != "" { return 20 }
+    if book.toCsv() != "city,qty\nA & B,12\n,7\n" { return 21 }
+    let fromFile = md.readJson("sample.json")
+    if fromFile.toCsv() != "city,n\nA,3\nB,7\n" { return 22 }
+    let missingSheet = md.readSheet("sample.xlsx",2)
+    if missingSheet.error == "" { return 23 }
+    return 0
+}
