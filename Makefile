@@ -18,7 +18,7 @@ integration: test
 	export MOIL_REGISTRY="$$work/registry"; \
 	$(MPKG) publish Mondas WorkbookZip; \
 	sed 's/^package mondas$$/package consumer/' Contracts.moi > "$$work/app/Main.moi"; \
-	cd "$$work/app"; printf 'root.package=consumer\n' > moislang.properties; \
+	cd "$$work/app"; printf 'root.package=consumer\n' > moilang.properties; \
 	$(MPKG) add mondas 0.1.0; $(MPKG) fetch --offline; \
 	$(MOIL) run Main.moi
 
