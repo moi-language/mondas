@@ -4,7 +4,7 @@ DataFrames e séries em Moi para análise de tabelas em memória.
 
 ## Instalação
 
-Use uma distribuição do Moil com `moilang.library.runtime.files.Files` e o cliente mpkg. Em um projeto com `root.package=example` em `moislang.properties`, execute
+Use uma distribuição do Moil com `moilang.library.runtime.files.Files` e o cliente mpkg. Em um projeto com `root.package=example` em `moilang.properties`, execute
 
 ```sh
 export MOIL_REGISTRY=https://pub-aad4f2f2b08d47fe9c3ea1c04b421152.r2.dev

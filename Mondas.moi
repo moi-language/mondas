@@ -586,7 +586,7 @@ func spanText(b: int[], start: int, end: int): string {
     return bytesText(data)
 }
 
-func unicodeBytes(out: int[], n: int): unit {
+func unicodeBytes(out: int[], n: int) {
     if n < 128 { out.push(n) return }
     if n < 2048 { out.push(192 + n / 64) }
     else {
@@ -656,7 +656,7 @@ class RecordScanner {
         cursor = cursor + 1
         return true
     }
-    public method whitespace(): unit {
+    public method whitespace() {
         while peek() == 32 || peek() == 9 || peek() == 10 || peek() == 13 { cursor = cursor + 1 }
     }
     public method literal(word: int[]): bool {
